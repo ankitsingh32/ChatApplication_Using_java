@@ -1,70 +1,24 @@
-# ChatApplication_Using_java
-Chat Application Using Java (Swing & WebSockets)
-A real-time chat application built using Java Swing for the frontend and Java (Spring Boot + WebSockets) for the backend.
+# Java Swing Chat Application
 
-🚀 Features
-Real-time messaging with WebSockets
+A desktop chat application with a Swing client and a TCP socket server. Clients connect to the server on port 6001; messages are broadcast to connected clients.
 
-User-friendly UI using Java Swing
+## Source files
 
-Multiple users support
+- Server.java — accepts client connections and broadcasts messages
+- CreateUser.java — starts the Swing user window
+- Client.java — chat interface and socket client
 
-Custom theme selection
+This repository uses Java sockets and data streams; it does not use Spring Boot, WebSockets, or a React frontend.
 
-Client-server architecture
+## Run locally
 
-📂 Project Structure
-bash
-Copy
-Edit
-ChatApplication_Using_java/
-│── backend/              # Spring Boot WebSocket server
-│   ├── src/main/java/com/chatapp/
-│   ├── pom.xml           # Maven dependencies
-│   ├── application.properties
-│── frontend/             # React frontend (if added)
-│   ├── src/
-│   ├── package.json
-│── client/               # Java Swing client
-│   ├── Client.java
-│   ├── CreateUser.java
-│── README.md             # Project documentation
-🛠️ Setup Instructions
-1. Clone the Repository
-sh
-Copy
-Edit
-git clone https://github.com/ankitsingh32/ChatApplication_using_java.git
-cd ChatApplication_using_java
-2. Backend (Spring Boot WebSocket Server)
-sh
-Copy
-Edit
-cd backend
-mvn clean install
-mvn spring-boot:run
-Runs the WebSocket server on http://localhost:8080/
+Install a JDK, then open a terminal in the repository folder:
 
-3. Frontend (React - Optional)
-sh
-Copy
-Edit
-cd frontend
-npm install
-npm start
-Runs the React UI on http://localhost:3000/
+    javac Server.java Client.java CreateUser.java
+    java Server
 
-4. Java Swing Client
-Run CreateUser.java to start the chat client.
+Keep the server running. In a second terminal in the same folder, start a client:
 
-🔧 Technologies Used
-Java Swing for UI
+    java CreateUser
 
-Spring Boot (WebSockets) for backend
-
-React (optional) for web-based frontend
-
-Maven for dependency management
-
-📜 License
-This project is licensed under the MIT License.
+Start another client window to test multiple users. The default client connects to 127.0.0.1:6001.
